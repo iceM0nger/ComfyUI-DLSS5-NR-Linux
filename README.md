@@ -4,7 +4,9 @@ Compare a generated photograph with its neural rendering and save the enhanced p
 
 **0.1.0 alpha · Linux x86-64 · Proton · Enhanced 0.8.2 / SHM v38**
 
-The node targets still images and independent batches. The transport has been tested with a simulated worker, the ComfyUI nodes with CPU tensors and the viewer controls with a simulated DOM. **Real GPU image quality and the live browser layout still need validation.** Please include your driver, runner, helper version and resolution in reports. Remove sensitive paths and prompts from logs before posting.
+**The maintainer confirmed that neural rendering works in ComfyUI on an RTX 5080 running Linux.** The node processes still images individually, including images in a batch.
+
+Automated tests use a simulated worker, CPU tensors and a simulated browser environment. We welcome reports on image quality and the comparison viewer across GPUs and browsers. Please include your driver, runner, helper version and resolution in reports. Remove sensitive paths and prompts from logs before posting.
 
 ## Example workflow
 
