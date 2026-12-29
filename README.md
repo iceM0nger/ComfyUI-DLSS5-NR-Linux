@@ -1,5 +1,10 @@
 # ComfyUI · DLSS 5 NR for Linux
 
+> [!IMPORTANT]
+> **Install [DLSS5VKLayer Enhanced for Linux](https://github.com/iceM0nger/DLSS5VKLayer-Enhanced/tree/enhanced#linux-install-from-the-repository) first.** The ComfyUI nodes require its `dlssnr_helper.exe` and a configured Proton environment. The node installer does not install Enhanced, Proton or NVIDIA binaries.
+>
+> **Tested with [Enhanced 0.8.2](https://github.com/iceM0nger/DLSS5VKLayer-Enhanced/tree/0.8.2-1) · Required protocol SHM v38.** [Set up the helper](#required-setup) before installing the nodes.
+
 Compare a generated photograph with its neural rendering and save the enhanced pixels directly from ComfyUI. Inspired by watching images through MPV with **[DLSS5VKLayer Enhanced](https://github.com/iceM0nger/DLSS5VKLayer-Enhanced)** active.
 
 ![ComfyUI wipe viewer showing a yellow taxi with the original on the left and DLSS 5 NR on the right](docs/screenshots/dlss5-nr-taxi.jpg)
@@ -18,10 +23,17 @@ Automated tests use a simulated worker, CPU tensors and a simulated browser envi
 
 Save the raw JSON and drag it onto the ComfyUI canvas after installing the nodes. Choose your own photo in **Load Image**. The example sends the same photo to **Enhance** and to the original input of **Compare & Save**. Set **Preview Only** before queuing if you want to compare without writing the enhanced PNG.
 
+## Required setup
+
+ComfyUI sends image pixels directly to the Enhanced helper. You can leave MPV closed and Vulkan capture disabled for ComfyUI. If Enhanced already works with Proton under the account that runs ComfyUI, skip to [Install](#install).
+
+1. On the Linux x86-64 machine running ComfyUI, follow the [Enhanced Linux installation guide](https://github.com/iceM0nger/DLSS5VKLayer-Enhanced/tree/enhanced#linux-install-from-the-repository). Use a working NVIDIA Vulkan driver and a helper that supports **SHM v38**.
+2. As the same desktop user who runs ComfyUI, open `dlssnr-gui-gtk`. Select a **Proton** runner and import your licensed NVIDIA files through **Gear → NGX binaries**. The bridge checks for `nvngx_dlssnr.dll`.
+3. Start Enhanced with Proton once to initialize its prefix. The node reads `$XDG_CONFIG_HOME/dlssnr/config.ini` (normally `~/.config/dlssnr/config.ini`) and uses `~/.local/share/dlssnr/prefix`.
+
 ## Install
 
-1. Set up the Enhanced helper with Proton, your own licensed NR binaries and a working NVIDIA Vulkan driver. Confirm NR works in your player first. This repository includes no NVIDIA, Wine or Proton binaries.
-2. Close ComfyUI. Run these commands as your desktop user. Change the final path if needed.
+1. Close ComfyUI. Run these commands as your desktop user. Change the final path if needed.
 
 ```bash
 mkdir -p ~/.DEV/.github
@@ -31,7 +43,9 @@ cd ComfyUI-DLSS5-NR-Linux
 bash install.sh ~/mnt/ai/ComfyUI
 ```
 
-3. Look for **NR evaluation confirmed**. Restart ComfyUI and refresh the browser. Under **Workflows → DLSS5 NR**, open **DLSS5-NR** and choose a photo in Load Image. Start around 1024 × 1024.
+2. Look for **NR evaluation confirmed**. Restart ComfyUI and refresh the browser. Under **Workflows → DLSS5 NR**, open **DLSS5-NR** and choose a photo in Load Image. Start around 1024 × 1024.
+
+If setup fails, run `python3 smoke.py --check` from the node checkout to check the helper, runner, prefix and binary paths. Run `python3 smoke.py` for the actual GPU test. If you see **Unsupported NR helper protocol**, check the Enhanced version against the required SHM v38.
 
 The installer links this checkout into custom_nodes, copies a sample workflow and runs a synthetic GPU check. It uses Python 3.10+ and your existing ComfyUI dependencies. It leaves existing files alone. If a folder named MiniMax H3 is present in the default user's workflows, the installer also creates local NR copies of compatible graphs with a single Save Image or Preview Image output. These copies keep your prompts and settings on your machine. Review graphs before sharing them. Saved PNGs follow ComfyUI's workflow metadata settings.
 
