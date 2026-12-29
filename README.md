@@ -6,6 +6,12 @@ Compare a generated photograph with its neural rendering and save the enhanced p
 
 The node targets still images and independent batches. The transport has been tested with a simulated worker, the ComfyUI nodes with CPU tensors and the viewer controls with a simulated DOM. **Real GPU image quality and the live browser layout still need validation.** Please include your driver, runner, helper version and resolution in reports. Remove sensitive paths and prompts from logs before posting.
 
+## Example workflow
+
+[Open DLSS5-NR.json on GitHub](https://github.com/iceM0nger/ComfyUI-DLSS5-NR-Linux/blob/main/examples/DLSS5-NR.json) · [Download the raw workflow](https://raw.githubusercontent.com/iceM0nger/ComfyUI-DLSS5-NR-Linux/main/examples/DLSS5-NR.json)
+
+Save the raw JSON and drag it onto the ComfyUI canvas after installing the nodes. Choose your own photo in **Load Image**. The example sends the same photo to **Enhance** and to the original input of **Compare & Save**. Set **Preview Only** before queuing if you want to compare without writing the enhanced PNG.
+
 ## Install
 
 1. Set up the Enhanced helper with Proton, your own licensed NR binaries and a working NVIDIA Vulkan driver. Confirm NR works in your player first. This repository includes no NVIDIA, Wine or Proton binaries.
