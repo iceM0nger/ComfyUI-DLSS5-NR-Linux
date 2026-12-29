@@ -2,6 +2,10 @@
 
 Compare a generated photograph with its neural rendering and save the enhanced pixels directly from ComfyUI. Inspired by watching images through MPV with **[DLSS5VKLayer Enhanced](https://github.com/iceM0nger/DLSS5VKLayer-Enhanced)** active.
 
+![ComfyUI wipe viewer showing a yellow taxi with the original on the left and DLSS 5 NR on the right](docs/screenshots/dlss5-nr-taxi.jpg)
+
+*Original on the left, NR on the right. Captured in ComfyUI on Linux with an RTX 5080.*
+
 **0.1.0 alpha · Linux x86-64 · Proton · Enhanced 0.8.2 / SHM v38**
 
 **The maintainer confirmed that neural rendering works in ComfyUI on an RTX 5080 running Linux.** The node processes still images individually, including images in a batch.
